@@ -1,0 +1,98 @@
+.pet-of-the-day {
+  margin-bottom: 24px;
+  padding: 20px;
+  background:
+    linear-gradient(135deg, rgba(37, 99, 235, 0.05), rgba(14, 165, 233, 0.03)),
+    rgba(255, 255, 255, 0.92);
+}
+
+.pet-of-the-day__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.pet-of-the-day__eyebrow {
+  margin: 0 0 8px;
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.pet-of-the-day__body {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.pet-of-the-day__image {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.pet-of-the-day__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.pet-of-the-day__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.pet-of-the-day__title-row h3 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.pet-of-the-day__description {
+  margin: 0 0 18px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.pet-of-the-day__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.pet-of-the-day__stats div {
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.pet-of-the-day__stats span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.pet-of-the-day__stats strong {
+  font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+  .pet-of-the-day__body {
+    grid-template-columns: 1fr;
+  }
+
+  .pet-of-the-day__image {
+    height: 220px;
+  }
+}

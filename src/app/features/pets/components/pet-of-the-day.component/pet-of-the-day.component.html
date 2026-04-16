@@ -1,0 +1,38 @@
+<section class="pet-of-the-day card-surface">
+  <div class="pet-of-the-day__header">
+    <div>
+      <p class="pet-of-the-day__eyebrow">Featured today</p>
+      <h2 class="section-title">Pet of the day</h2>
+    </div>
+  </div>
+
+  <div class="pet-of-the-day__body">
+    <img class="pet-of-the-day__image" [src]="pet().photo_url" [alt]="pet().name" />
+
+    <div class="pet-of-the-day__content">
+      <div class="pet-of-the-day__title-row">
+        <h3>{{ pet().name }}</h3>
+        <app-pet-health-badge [health]="health()"></app-pet-health-badge>
+      </div>
+
+      <p class="pet-of-the-day__description">
+        {{ pet().description || 'A lovely companion waiting to be discovered.' }}
+      </p>
+
+      <div class="pet-of-the-day__stats">
+        <div>
+          <span>Kind</span><strong>{{ pet().kind }}</strong>
+        </div>
+        <div>
+          <span>Weight</span><strong>{{ pet().weight }} g</strong>
+        </div>
+        <div>
+          <span>Height</span><strong>{{ pet().height }} cm</strong>
+        </div>
+        <div>
+          <span>Length</span><strong>{{ pet().length }} cm</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

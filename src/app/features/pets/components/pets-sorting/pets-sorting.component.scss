@@ -1,0 +1,41 @@
+.sorting-controls {
+  display: flex;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.sorting-field,
+.sorting-order {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sorting-field span,
+.sorting-order span {
+  font-size: 0.875rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.sorting-order__buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.order-pill {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: white;
+  cursor: pointer;
+}
+
+.order-pill--active {
+  background: var(--bg);
+  border-color: var(--primary);
+  border-width: 2px;
+  color: var(--primary);
+}

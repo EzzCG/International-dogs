@@ -1,0 +1,10 @@
+@if (loading()) {
+  <div class="state-box state-box--loading">{{ loadingText() }}</div>
+} @else if (error()) {
+  <div class="state-box state-box--error">
+    <strong>{{ errorTitle() }}</strong>
+    <div>{{ error() }}</div>
+  </div>
+} @else {
+  <ng-content />
+}

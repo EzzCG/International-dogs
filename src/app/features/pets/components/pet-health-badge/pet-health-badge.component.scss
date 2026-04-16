@@ -1,0 +1,23 @@
+.pet-health-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.unhealthy {
+  background: #ffe2e2;
+  color: #b42318;
+}
+
+.healthy {
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.very-healthy {
+  background: #e3f2fd;
+  color: #0d47a1;
+}

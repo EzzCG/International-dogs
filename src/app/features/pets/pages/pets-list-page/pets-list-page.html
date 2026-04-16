@@ -1,0 +1,50 @@
+<div class="page-shell">
+  <app-page-state
+    [loading]="loading()"
+    [error]="error()"
+    loadingText="Loading pets..."
+    errorTitle="Something went wrong."
+  >
+    @if (pets().length === 0) {
+      <div class="state-box state-box--empty">No pets found.</div>
+    } @else {
+      <div class="pet-list-header">
+        <div>
+          <p class="eyebrow">Find your next companion</p>
+          <h1 class="page-title">Pets</h1>
+          <p class="page-subtitle">Browse, sort, and explore all available pets.</p>
+        </div>
+
+        <button class="btn" type="button" (click)="togglePetOfTheDay()">
+          {{ petOfTheDayVisible() ? 'Hide' : 'Show pet of the day' }}
+        </button>
+      </div>
+
+      @if (visiblePetOfTheDay(); as pet) {
+        <app-pet-of-the-day [pet]="pet"></app-pet-of-the-day>
+      }
+
+      <div class="toolbar card-surface">
+        <div>
+          <h2 class="toolbar__title">Browse pets</h2>
+          <p class="toolbar__subtitle">Sort the list the way you prefer.</p>
+        </div>
+
+        <app-pets-sorting
+          [sortFields]="sortFields"
+          [sortOrders]="sortOrders"
+          [selectedSort]="selectedSort()"
+          [selectedOrder]="selectedOrder()"
+          (sortChange)="onSortChange($event)"
+          (orderChange)="onOrderChange($event)"
+        />
+      </div>
+
+      <div class="pets-grid">
+        @for (pet of pets(); track pet.id) {
+          <app-pet-card [pet]="pet"></app-pet-card>
+        }
+      </div>
+    }
+  </app-page-state>
+</div>

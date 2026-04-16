@@ -1,0 +1,61 @@
+<div class="page-shell">
+  <a class="back-link" [routerLink]="['/pets']" queryParamsHandling="preserve">← Back to pets</a>
+
+  <app-page-state
+    [loading]="loading()"
+    [error]="error()"
+    loadingText="Loading pet details..."
+    errorTitle="Could not load pet details."
+  >
+    @if (pet(); as pet) {
+      <article class="pet-detail card-surface">
+        <div class="pet-detail__media">
+          <img [src]="pet.photo_url" [alt]="pet.name" />
+        </div>
+
+        <div class="pet-detail__content">
+          <div class="pet-detail__header">
+            <div>
+              <p class="pet-detail__eyebrow">Pet profile</p>
+              <h1>{{ pet.name }}</h1>
+            </div>
+
+            @if (health()) {
+              <app-pet-health-badge [health]="health()!"></app-pet-health-badge>
+            }
+          </div>
+
+          <div class="meta-list">
+            <div class="meta-item">
+              <span class="meta-label">Type</span><span class="meta-value">{{ pet.kind }}</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Height</span
+              ><span class="meta-value">{{ pet.height }} cm</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Weight</span
+              ><span class="meta-value">{{ pet.weight }} g</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Length</span
+              ><span class="meta-value">{{ pet.length }} cm</span>
+            </div>
+
+            @if (pet.number_of_lives) {
+              <div class="meta-item">
+                <span class="meta-label">Number of lives</span>
+                <span class="meta-value">{{ pet.number_of_lives }}</span>
+              </div>
+            }
+          </div>
+
+          <section class="pet-detail__description card-surface">
+            <h2>Description</h2>
+            <p>{{ pet.description }}</p>
+          </section>
+        </div>
+      </article>
+    }
+  </app-page-state>
+</div>

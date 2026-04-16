@@ -1,0 +1,27 @@
+<a class="pet-card" [routerLink]="['/pets', pet().id]" queryParamsHandling="preserve">
+  <div class="pet-card__media">
+    <img class="pet-thumbnail" [src]="pet().photo_url" [alt]="pet().name" />
+    <div class="pet-card__badge">
+      <app-pet-health-badge [health]="health()"></app-pet-health-badge>
+    </div>
+  </div>
+
+  <div class="pet-info">
+    <div class="pet-card__title-row">
+      <h3>{{ pet().name }}</h3>
+      <span class="pet-card__kind">{{ pet().kind }}</span>
+    </div>
+
+    <div class="pet-card__stats">
+      <div>
+        <span>Weight</span><strong>{{ pet().weight }} g</strong>
+      </div>
+      <div>
+        <span>Height</span><strong>{{ pet().height }} cm</strong>
+      </div>
+      <div>
+        <span>Length</span><strong>{{ pet().length }} cm</strong>
+      </div>
+    </div>
+  </div>
+</a>

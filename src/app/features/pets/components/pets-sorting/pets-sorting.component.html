@@ -1,0 +1,26 @@
+<div class="sorting-controls">
+  <label class="sorting-field">
+    <span>Sort by</span>
+    <select class="control" [(ngModel)]="selectedSort" (ngModelChange)="onSortFieldChange($event)">
+      @for (field of sortFields; track field) {
+        <option [value]="field">{{ field }}</option>
+      }
+    </select>
+  </label>
+
+  <div class="sorting-order">
+    <span>Order</span>
+    <div class="sorting-order__buttons">
+      @for (order of sortOrders; track order) {
+        <button
+          type="button"
+          class="order-pill"
+          [class.order-pill--active]="selectedOrder === order"
+          (click)="onSortOrderChange(order)"
+        >
+          {{ order }}
+        </button>
+      }
+    </div>
+  </div>
+</div>
